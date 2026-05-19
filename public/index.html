@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>嵌入式基础实验助手</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <header class="topbar">
+        <div class="topbar__brand">嵌入式基础实验助手</div>
+        <div class="topbar__hint">当前支持多种基础实验问答</div>
+    </header>
+
+    <main class="layout-shell">
+        <section class="hero-section">
+            <div class="experiment-toolbar">
+                <label class="experiment-toolbar__copy" for="experimentSelect">
+                    <span class="experiment-toolbar__label">选择当前实验</span>
+                    <select id="experimentSelect" class="experiment-toolbar__select"></select>
+                </label>
+                <div class="experiment-toolbar__meta">
+                    <span class="experiment-toolbar__chip" id="experimentSubtitle"></span>
+                </div>
+            </div>
+
+            <h1 class="hero-section__title">嵌入式基础实验助手</h1>
+            <h2 class="hero-section__subtitle" id="heroExperimentName"></h2>
+            <p class="hero-section__description" id="heroExperimentSummary"></p>
+
+            <div class="hero-section__tags">
+                <span class="hero-tag hero-tag--primary" id="currentExperimentTag"></span>
+                <span class="hero-tag hero-tag--soft">选择实验后自动更新问题</span>
+                <span class="hero-tag hero-tag--neutral">支持快捷提问与自由提问</span>
+            </div>
+        </section>
+
+        <section class="content-grid">
+            <aside class="shortcut-panel">
+                <div class="panel-heading">
+                    <h3 class="panel-title">快捷提问</h3>
+                    <p class="panel-subtitle">下面的问题会根据当前实验自动变化。</p>
+                </div>
+                <div class="shortcut-panel__status">
+                    <span class="shortcut-panel__status-label">当前实验</span>
+                    <strong class="shortcut-panel__status-name" id="sideExperimentName"></strong>
+                </div>
+                <div id="shortcutList" class="shortcut-list"></div>
+            </aside>
+
+            <section class="chat-panel">
+                <div class="chat-panel__header">
+                    <div class="chat-panel__heading">
+                        <span class="chat-panel__badge">AI 助教</span>
+                        <h3>实验问答区</h3>
+                    </div>
+                    <div class="chat-panel__meta">
+                        <div class="chat-panel__experiment">
+                            <span class="chat-panel__experiment-label">当前实验</span>
+                            <strong class="chat-panel__experiment-name" id="chatExperimentName"></strong>
+                        </div>
+                        <span class="chat-panel__status" id="statusTag">在线</span>
+                    </div>
+                </div>
+
+                <div class="chat-stream" id="replyPanel">
+                    <article class="message-row ai-row">
+                        <div class="message-avatar message-avatar--ai">AI</div>
+                        <div class="message-stack">
+                            <span class="message-role">AI 助教</span>
+                            <div class="message-bubble message-bubble--ai">
+                                你好，你可以先选择当前实验，再点击左侧快捷提问，或者直接输入你的问题。
+                            </div>
+                        </div>
+                    </article>
+                </div>
+
+                <div class="composer">
+                    <div class="composer__box">
+                        <textarea
+                            id="chatInput"
+                            rows="3"
+                            placeholder="请输入你在当前实验中遇到的问题..."
+                        ></textarea>
+
+                        <div class="composer__actions">
+                            <span class="composer__hint">Enter 发送，Shift + Enter 换行</span>
+                            <button class="composer__clear" id="clearBtn" type="button">清空对话</button>
+                            <button class="composer__send" id="sendBtn" type="button">发送</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </section>
+    </main>
+
+    <script src="/static/main.js"></script>
+</body>
+</html>
